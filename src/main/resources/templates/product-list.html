@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .container {
+            width: 800px;
+            margin: 40px auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        input {
+            padding: 6px;
+            width: 200px;
+        }
+
+        button {
+            padding: 6px 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        a {
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .add-btn {
+            display: block;
+            width: 120px;
+            margin: 15px auto;
+            text-align: center;
+            padding: 8px;
+            background: green;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Danh sách sản phẩm</h2>
+
+    <form method="get">
+        <input name="keyword" placeholder="Search..." th:value="${keyword}">
+        <button>Tìm</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Tên</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Tồn kho</th>
+            <th>Hành động</th>
+        </tr>
+        <tr th:if="${#lists.isEmpty(list)}">
+            <td colspan="5">Chưa có sản phẩm nào</td>
+        </tr>
+
+        <tr th:each="p : ${list}">
+            <td th:text="${p.productName}"></td>
+            <td th:text="${p.category}"></td>
+            <td th:text="${p.price}"></td>
+            <td th:text="${p.stock}"></td>
+            <td>
+                <a th:href="@{/edit/{id}(id=${p.id})}">Sửa</a>
+                <a th:href="@{/delete/{id}(id=${p.id})}"
+                   onclick="return confirm('Xóa?')">Xóa</a>
+            </td>
+        </tr>
+    </table>
+
+    <div style="text-align:center; margin-top:10px;">
+        <a th:if="${currentPage > 0}" th:href="@{/(page=${currentPage - 1}, keyword=${keyword})}">Previous</a>
+
+        <span th:text="${currentPage + 1}"></span> /
+        <span th:text="${totalPages}"></span>
+
+        <a th:if="${currentPage < totalPages - 1}" th:href="@{/(page=${currentPage + 1}, keyword=${keyword})}">Next</a>
+    </div>
+    <a href="/add" class="add-btn">Thêm mới</a>
+</div>
+</body>
+</html>
